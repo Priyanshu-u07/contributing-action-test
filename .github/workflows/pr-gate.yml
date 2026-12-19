@@ -1,0 +1,22 @@
+name: PR gate
+
+on:
+  pull_request_target:
+    types: [opened, reopened]
+  issues:
+    types: [opened, reopened, labeled, unlabeled]
+
+permissions: {}
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: Priyanshu-u07/contributing-action@feat/pr-gate
+        with:
+          require-assignee: true
+          label-new-issues: true
+          contributing-url: https://github.com/metacall/core/blob/develop/.github/CONTRIBUTING.md
